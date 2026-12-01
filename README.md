@@ -9,13 +9,30 @@ A clean, beginner-friendly **Laravel 12** demo application showcasing **four aut
 
 Every controller, model, migration, route, and Blade view is heavily commented to explain **how** and **why** each piece works.
 
+- **Step-by-Step Setup & OAuth Keys Guide:** [`docs/howto.md`](docs/howto.md) *(clean-checkout Docker/native setup, mock mode, Google/Facebook/Apple keys)*
+- **Architecture & Diagrams:** [`docs/Architecture.md`](docs/Architecture.md) *(Mermaid flowcharts, OAuth sequences, ERD, security invariants)*
+
 ---
 
-## Quick Start (Docker — Recommended)
+## Quick Start (Clean Checkout with Docker)
 
 You do **not** need PHP, Composer, or Node.js installed on your machine—everything runs inside Docker with zero-config SQLite.
 
-1. **Start the dev servers:**
+1. **Clone and prepare `.env` + SQLite:**
+   ```bash
+   git clone https://github.com/Surrenda-Soft/laravel-demo.git
+   cd laravel-demo
+   cp .env.example .env          # PowerShell: Copy-Item .env.example .env
+   touch database/database.sqlite # PowerShell: New-Item -ItemType File database\database.sqlite -Force
+   ```
+
+2. **Build, install dependencies, and migrate:**
+   ```bash
+   docker compose build
+   docker compose run --rm --entrypoint bash app -c "composer install && npm install && php artisan key:generate && php artisan migrate && npm run build"
+   ```
+
+3. **Start the dev servers:**
    ```bash
    docker compose up
    ```
@@ -23,10 +40,10 @@ You do **not** need PHP, Composer, or Node.js installed on your machine—everyt
    - **Laravel app server:** `http://localhost:8000`
    - **Vite HMR asset server:** `http://localhost:5173`
 
-2. **Open `http://localhost:8000` in your browser.**
+4. **Open `http://localhost:8000` in your browser.**
 
-3. **Test all 4 auth buttons immediately!**
-   By default, `.env` / `.env.example` sets:
+5. **Test all 4 auth buttons immediately!**
+   By default, `.env.example` sets:
    ```env
    AUTH_DEMO_MOCK=true
    ```
@@ -35,7 +52,7 @@ You do **not** need PHP, Composer, or Node.js installed on your machine—everyt
    - Linking multiple providers to the same email address
    - Unlinking providers from `/dashboard` (including the lockout-protection guard)
 
-   When you are ready to test real OAuth credentials, set `AUTH_DEMO_MOCK=false` in `.env` and add your keys below.
+   When you are ready to test real OAuth credentials, set `AUTH_DEMO_MOCK=false` in `.env` and follow the provider setup steps below (or in [`docs/howto.md`](docs/howto.md)).
 
 > **Password Resets Locally:** `.env` uses `MAIL_MAILER=log`, so password-reset emails are written to `storage/logs/laravel.log` instead of requiring an SMTP server.
 
