@@ -1,0 +1,21 @@
+{
+  "name": "laravel-demo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "echo \"add eslint when ready\"",
+    "test:unit": "vitest run",
+    "trace": "node scripts/trace.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "laravel-vite-plugin": "^3.2.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0"
+  }
+}

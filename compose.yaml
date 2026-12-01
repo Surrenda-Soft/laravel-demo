@@ -1,0 +1,43 @@
+# ==============================================================================
+# compose.yaml — Local Dev Server Stack (Laravel + Vite)
+# ==============================================================================
+# Usage:
+#   docker compose up          -> Starts Laravel on http://localhost:8000
+#                                 and Vite HMR on http://localhost:5173
+#   docker compose run --rm app php artisan test -> Run automated tests
+# ==============================================================================
+
+services:
+  # ----------------------------------------------------------------------------
+  # 1. Laravel Application Server (`php artisan serve`)
+  # ----------------------------------------------------------------------------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: laravel-demo-app
+    working_dir: /var/www/html
+    # Mount the entire project folder into the container so edits on your host
+    # (or by AI agents) are immediately live inside the container.
+    volumes:
+      - .:/var/www/html
+    ports:
+      - "8000:8000"
+    # Bind to 0.0.0.0 (not 127.0.0.1) so Docker port-forwarding reaches your host browser.
+    command: php artisan serve --host=0.0.0.0 --port=8000
+
+  # ----------------------------------------------------------------------------
+  # 2. Vite Frontend Asset Server (Tailwind CSS + JS Hot Module Replacement)
+  # ----------------------------------------------------------------------------
+  vite:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: laravel-demo-vite
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    ports:
+      - "5173:5173"
+    # Bind Vite to 0.0.0.0 so the host browser can load live-reloaded CSS/JS.
+    command: npm run dev -- --host 0.0.0.0 --port 5173
