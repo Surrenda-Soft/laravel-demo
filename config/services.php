@@ -35,4 +35,36 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | OAuth Providers (Laravel Socialite)
+    |--------------------------------------------------------------------------
+    |
+    | Laravel Socialite reads credentials for each OAuth provider directly from
+    | `config/services.php` using `config("services.$provider")`. Always read
+    | secrets via `env(...)` so real keys stay in `.env` and are never committed.
+    |
+    */
+
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI', '/auth/google/callback'),
+    ],
+
+    'facebook' => [
+        'client_id' => env('FACEBOOK_CLIENT_ID'),
+        'client_secret' => env('FACEBOOK_CLIENT_SECRET'),
+        'redirect' => env('FACEBOOK_REDIRECT_URI', '/auth/facebook/callback'),
+    ],
+
+    // Apple Sign In is provided by the community `socialiteproviders/apple` package,
+    // registered in `App\Providers\AppServiceProvider::boot()`. Note that Apple's
+    // `client_secret` is an ES256-signed JWT generated from your `.p8` key.
+    'apple' => [
+        'client_id' => env('APPLE_CLIENT_ID'),
+        'client_secret' => env('APPLE_CLIENT_SECRET'),
+        'redirect' => env('APPLE_REDIRECT_URI', '/auth/apple/callback'),
+    ],
+
 ];

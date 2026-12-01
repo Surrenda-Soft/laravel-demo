@@ -11,12 +11,22 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // The `users` table stores the core identity for every person who logs in,
+        // whether they signed up with email + password OR with Google / Apple / Facebook.
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+
+            // `password` is nullable() because users who sign up via an OAuth provider
+            // (Google, Apple, Facebook) never choose a local password. If we left this
+            // non-nullable, creating an OAuth-only user would fail with a SQL NOT NULL error!
+            $table->string('password')->nullable();
+
+            // Optional profile picture URL, typically populated from an OAuth provider.
+            $table->string('avatar')->nullable();
+
             $table->rememberToken();
             $table->timestamps();
         });

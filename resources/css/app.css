@@ -1,9 +1,29 @@
-@import 'tailwindcss';
+/*
+ * Main Application Stylesheet (Tailwind CSS v4)
+ *
+ * In Tailwind v4, `@import "tailwindcss";` replaces the older `@tailwind base/components/utilities`
+ * directives. Vite scans our Blade templates automatically via `@source` directives so only
+ * the utility classes actually used in our views are shipped in the final CSS bundle.
+ */
+@import "tailwindcss";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+    /* Smooth font rendering and clean default focus rings across the app */
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        @apply bg-slate-50 text-slate-900;
+    }
 }

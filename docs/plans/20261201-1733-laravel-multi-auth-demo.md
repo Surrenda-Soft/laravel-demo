@@ -1,6 +1,6 @@
 # Plan: Laravel 12 Multi-Provider Auth Demo
 
-**Status:** In Progress  
+**Status:** Shipped  
 **Created:** 2026-12-01  
 **Target Repo:** `https://github.com/surrenda-soft/laravel-demo` (public)
 
